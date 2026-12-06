@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 오른쪽 패널: 멤버 상태 / 멤버가 스스로 적은 메모
 Rectangle {

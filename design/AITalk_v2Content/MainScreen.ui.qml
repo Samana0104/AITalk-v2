@@ -1,6 +1,10 @@
 import QtQuick
 import QtQuick.Controls
 import AITalk_v2
+import "Chat"
+import "Common"
+import "Inspector"
+import "Session"
 
 //  ┌──────────────────── TitleBar ────────────────────┐
 //  │ SessionPanel │       ChatPanel        │ Inspector │

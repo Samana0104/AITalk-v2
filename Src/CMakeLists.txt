@@ -21,7 +21,7 @@ target_include_directories(AITalk PRIVATE ${app_include_dirs})
 target_compile_definitions(AITalk PRIVATE AITALK_VERSION="${PROJECT_VERSION}")
 target_compile_options(AITalk PRIVATE -Wall -Wextra)
 
-# :/qt/Res/... 로 넣으면 design/AITalk_v2Content 의 "../../Res/..." 가
+# :/qt/Res/... 로 넣으면 design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
 # Qt Design Studio(디스크)와 앱(리소스) 양쪽에서 같은 파일을 가리킨다.
 file(GLOB_RECURSE app_resources CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/Res/*)
 qt_add_resources(AITalk app_res

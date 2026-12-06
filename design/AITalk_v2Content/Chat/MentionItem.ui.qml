@@ -2,12 +2,13 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 ItemDelegate {
     id: root
 
     property string name: "Claude"
-    property string avatarSource: "../../Res/Avatars/claude.png"
+    property string avatarSource: "../../../Res/Avatars/claude.png"
     property color avatarColor: "#f7d9c8"
     property bool isCurrent: false
 

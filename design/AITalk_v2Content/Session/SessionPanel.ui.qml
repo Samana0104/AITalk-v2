@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 왼쪽 세션 목록
 Rectangle {
@@ -38,7 +39,7 @@ Rectangle {
             AppButton {
                 id: newButton
                 cornerRadius: 13
-                icon.source: "../../Res/Icons/plus.svg"
+                icon.source: "../../../Res/Icons/plus.svg"
                 text: qsTr("sessions.new")
             }
         }

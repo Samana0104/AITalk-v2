@@ -1,13 +1,14 @@
 import QtQuick
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 오른쪽 패널의 멤버 상태 카드
 Rectangle {
     id: root
 
     property string name: "Claude"
-    property string avatarSource: "../../Res/Avatars/claude.png"
+    property string avatarSource: "../../../Res/Avatars/claude.png"
     property color avatarColor: "#f7d9c8"
     property string status: "idle"
     property string statusText: "status.idle"

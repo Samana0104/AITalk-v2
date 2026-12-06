@@ -18,11 +18,12 @@ design/                Qt Design Studio 프로젝트. 안쪽 AITalk_v2, AITalk_v
 
 ### 화면
 
-- `design/AITalk_v2Content/*.ui.qml`: 모양만 둔다. 로직, 이벤트 처리, C++ 타입 import 금지. 바깥에서 쓸 것은 `property`나 `property alias`로 공개한다.
+- `design/AITalk_v2Content/<폴더>/*.ui.qml`: 모양만 둔다. 로직, 이벤트 처리, C++ 타입 import 금지. 바깥에서 쓸 것은 `property`나 `property alias`로 공개한다.
+- 폴더는 `Common`(공용 부품), `Chat`, `Session`, `Inspector`, `Settings`, `Doctor`로 나눈다. `MainScreen.ui.qml`과 `App.qml`은 바로 아래에 둔다. 다른 폴더의 부품을 쓰려면 `import "../Common"`처럼 가져온다.
 - `Src/Ui/Qml/*Logic.qml`: `.ui.qml` 하나를 `form`으로 받아 동작을 붙인다. 조립은 `Main.qml`에서 한다.
 - QML은 `AApplication`(`app`)을 통해서만 C++에 접근한다. 목록은 `Src/Ui`의 모델 클래스로 넘긴다.
-- 색과 글자 크기는 `design/AITalk_v2/Theme.qml`의 값을 쓴다. 버튼, 입력칸, 메뉴는 `App*.ui.qml`을 쓴다.
-- 그림은 `"../../Res/Icons/plus.svg"`처럼 쓴다. Design Studio와 앱에서 같은 파일을 가리킨다.
+- 색과 글자 크기는 `design/AITalk_v2/Theme.qml`의 값을 쓴다. 버튼, 입력칸, 메뉴는 `Common/App*.ui.qml`을 쓴다.
+- 그림은 폴더 안의 파일에서 `"../../../Res/Icons/plus.svg"`처럼 쓴다. Design Studio와 앱에서 같은 파일을 가리킨다.
 - 화면 문구를 직접 쓰지 않는다. `Res/Locale/*.csv`에 키를 넣고 QML은 `qsTr("sessions.new")`, C++는 `Text("sessions.new")`로 부른다. 모든 언어 파일에 같은 키와 `%1` 자리표시자를 둔다.
 
 ### 지킬 것

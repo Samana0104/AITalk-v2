@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 설정 → 에이전트 탭의 멤버 한 명
 Rectangle {

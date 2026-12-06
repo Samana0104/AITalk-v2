@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 1줄: 제목, 상태, 참가자 칩, 오른쪽 패널 토글
 // 2줄: 방 켜기, 속도, 진심모드, 내보내기
@@ -89,7 +90,7 @@ Rectangle {
 
             IconButton {
                 id: inspectorButton
-                icon.source: "../../Res/Icons/sidebar-right.svg"
+                icon.source: "../../../Res/Icons/sidebar-right.svg"
                 tip: qsTr("room.inspectorTip")
             }
         }
@@ -102,7 +103,7 @@ Rectangle {
                 id: powerButton
                 cornerRadius: 13
                 isPrimary: root.isRunning
-                icon.source: "../../Res/Icons/power.svg"
+                icon.source: "../../../Res/Icons/power.svg"
                 text: root.isRunning ? qsTr("room.powerOnState") : qsTr("room.powerOn")
             }
 
@@ -129,7 +130,7 @@ Rectangle {
             AppButton {
                 id: exportButton
                 cornerRadius: 13
-                icon.source: "../../Res/Icons/export.svg"
+                icon.source: "../../../Res/Icons/export.svg"
                 text: qsTr("room.export")
                 ToolTip.text: qsTr("room.exportTip")
                 ToolTip.visible: hovered

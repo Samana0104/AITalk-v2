@@ -6,7 +6,7 @@ import AITalk_v2
 Item {
     id: root
 
-    property string source: "../../Res/Avatars/claude.png"
+    property string source: "../../../Res/Avatars/claude.png"
     property color backgroundColor: "#f7d9c8"
     property int size: 44
 

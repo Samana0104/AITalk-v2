@@ -35,7 +35,7 @@ Rectangle {
         spacing: 0
 
         Image {
-            source: "../../Res/Icons/app.svg"
+            source: "../../../Res/Icons/app.svg"
             sourceSize.width: 16
             sourceSize.height: 16
         }
@@ -54,7 +54,7 @@ Rectangle {
             implicitWidth: 46
             Layout.fillHeight: true
             cornerRadius: 0
-            icon.source: "../../Res/Icons/settings.svg"
+            icon.source: "../../../Res/Icons/settings.svg"
             icon.width: 15
             icon.height: 15
             tip: qsTr("title.settings")
@@ -65,7 +65,7 @@ Rectangle {
             implicitWidth: 46
             Layout.fillHeight: true
             cornerRadius: 0
-            icon.source: "../../Res/Icons/minimize.svg"
+            icon.source: "../../../Res/Icons/minimize.svg"
             icon.width: 10
             icon.height: 10
             tip: qsTr("title.minimize")
@@ -76,7 +76,7 @@ Rectangle {
             implicitWidth: 46
             Layout.fillHeight: true
             cornerRadius: 0
-            icon.source: root.isMaximized ? "../../Res/Icons/restore.svg" : "../../Res/Icons/maximize.svg"
+            icon.source: root.isMaximized ? "../../../Res/Icons/restore.svg" : "../../../Res/Icons/maximize.svg"
             icon.width: 10
             icon.height: 10
             tip: root.isMaximized ? qsTr("title.restore") : qsTr("title.maximize")
@@ -88,7 +88,7 @@ Rectangle {
             Layout.fillHeight: true
             cornerRadius: 0
             hoverColor: "#e81123"
-            icon.source: "../../Res/Icons/close.svg"
+            icon.source: "../../../Res/Icons/close.svg"
             icon.width: 10
             icon.height: 10
             tip: qsTr("title.close")

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 입력창: 인용 답장 미리보기, 자동 높이 입력칸, 보내기 버튼, @멘션 목록
 Item {
@@ -72,7 +73,7 @@ Item {
                 anchors.right: parent.right
                 anchors.rightMargin: 4
                 y: 4
-                icon.source: "../../Res/Icons/close.svg"
+                icon.source: "../../../Res/Icons/close.svg"
                 icon.width: 10
                 icon.height: 10
                 tip: qsTr("composer.clearReply")
@@ -117,7 +118,7 @@ Item {
                 cornerRadius: 10
                 isPrimary: true
                 display: AbstractButton.IconOnly
-                icon.source: "../../Res/Icons/send.svg"
+                icon.source: "../../../Res/Icons/send.svg"
                 icon.width: 16
                 icon.height: 16
                 focusPolicy: Qt.NoFocus

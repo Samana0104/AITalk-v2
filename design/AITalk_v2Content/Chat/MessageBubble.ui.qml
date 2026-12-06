@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import AITalk_v2
+import "../Common"
 
 // 메시지 한 줄. AI 는 왼쪽(프로필 + 말풍선), 방장은 오른쪽(진한 말풍선).
 Item {
@@ -9,7 +10,7 @@ Item {
     property bool isUser: false
     property string authorName: "Claude"
     property color authorColor: "#d97a3a"
-    property string avatarSource: "../../Res/Avatars/claude.png"
+    property string avatarSource: "../../../Res/Avatars/claude.png"
     property color avatarColor: "#f7d9c8"
     property string meta: "12:34 · sonnet"
     property string body: "안녕하세요. **마크다운**도 보여요."
@@ -72,7 +73,7 @@ Item {
                     id: replyButton
                     implicitWidth: 22
                     implicitHeight: 22
-                    icon.source: "../../Res/Icons/reply.svg"
+                    icon.source: "../../../Res/Icons/reply.svg"
                     icon.width: 13
                     icon.height: 13
                     icon.color: Theme.muted
@@ -83,7 +84,7 @@ Item {
                     id: copyButton
                     implicitWidth: 22
                     implicitHeight: 22
-                    icon.source: "../../Res/Icons/copy.svg"
+                    icon.source: "../../../Res/Icons/copy.svg"
                     icon.width: 13
                     icon.height: 13
                     icon.color: Theme.muted
