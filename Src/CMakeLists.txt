@@ -1,5 +1,3 @@
-add_subdirectory(StudioStub)
-
 # Src/<주체>/Inc, Src/<주체>/Src, Src/<주체>/Qml 을 통째로 수집한다.
 # 새 파일을 추가하면 다음 빌드에 자동으로 포함된다.
 file(GLOB app_sources CONFIGURE_DEPENDS */Inc/*.h */Src/*.cpp)
@@ -45,5 +43,4 @@ target_link_libraries(AITalk PRIVATE
     Qt6::Svg
     AITalk_v2plugin
     AITalk_v2Contentplugin
-    StudioApplicationStubplugin
 )

@@ -7,7 +7,6 @@ Qt Quick(QML) 화면 + C++20 로직으로 만드는 데스크톱 앱. 화면은 
 ```
 Src/<주체>/Inc, Src    C++ 헤더와 소스. 주체는 Agent, App, Core, Engine, Storage, Ui, Util
 Src/Ui/Qml             화면과 C++를 잇는 QML
-Src/StudioStub         Design Studio에만 있는 QtQuick.Studio.Application의 대체 모듈
 Res/                   Avatars, Emoticons, Icons, Locale, Prompts (실행 파일에 포함)
 design/                Qt Design Studio 프로젝트. 안쪽 AITalk_v2, AITalk_v2Content는 QML 모듈 이름이므로 바꾸지 않는다
 ```
