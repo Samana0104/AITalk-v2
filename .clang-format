@@ -1,0 +1,27 @@
+Language: Cpp
+Standard: c++20
+IndentWidth: 4
+ColumnLimit: 0
+AccessModifierOffset: -4
+PointerAlignment: Left
+DerivePointerAlignment: false
+BreakBeforeBraces: Allman
+InsertBraces: true
+SpaceBeforeParens: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+Cpp11BracedListStyle: false
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerIndentWidth: 4
+ContinuationIndentWidth: 4
+NamespaceIndentation: None
+FixNamespaceComments: false
+IndentPPDirectives: None
+IncludeBlocks: Preserve
+SortIncludes: CaseSensitive
+KeepEmptyLines:
+  AtStartOfBlock: true
+MaxEmptyLinesToKeep: 1

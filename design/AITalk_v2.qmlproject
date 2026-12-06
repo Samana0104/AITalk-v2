@@ -2,7 +2,7 @@ import QmlProject
 
 Project {
     mainFile: "AITalk_v2Content/App.qml"
-    mainUiFile: "AITalk_v2Content/Screen01.ui.qml"
+    mainUiFile: "AITalk_v2Content/MainScreen.ui.qml"
 
     /* Include .qml, .js, and image files from current directory and subdirectories */
     QmlFiles {
