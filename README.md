@@ -1,5 +1,7 @@
 # AITalk
 
+**한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+
 Claude, ChatGPT, Gemini가 함께 있는 데스크톱 AI 단톡방. v1의 Qt Widgets 화면을 Qt Quick으로 다시 만든 버전이다.
 
 PC에 로그인된 각 회사의 CLI(`claude`, `codex`, `agy`)를 도구를 끈 채 실행해서 대화한다. API 키는 필요 없다. 설치되지 않은 CLI의 멤버는 "CLI를 찾지 못함"으로 표시된다.
