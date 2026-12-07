@@ -11,6 +11,9 @@ foreach(file IN LISTS app_qml)
 endforeach()
 
 qt_add_executable(AITalk ${app_sources})
+if(WIN32)
+    target_sources(AITalk PRIVATE AITalk.rc)
+endif()
 qt_add_qml_module(AITalk
     URI AITalk
     QML_FILES ${app_qml}
@@ -44,3 +47,20 @@ target_link_libraries(AITalk PRIVATE
     AITalk_v2plugin
     AITalk_v2Contentplugin
 )
+
+# 배포: cmake --install <빌드 폴더>  (결과는 build/dist)
+# 실행 파일 옆에 Qt DLL, 플러그인, QML 모듈을 모아 Qt가 없는 PC에서도 실행되게 한다.
+install(TARGETS AITalk RUNTIME DESTINATION .)
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/Licenses DESTINATION .)
+# 쓰지 않는 플러그인은 뺀다. 특히 가상 키보드와 Lottie는 GPL 전용이라 함께 배포하면 안 된다.
+qt_generate_deploy_qml_app_script(
+    TARGET AITalk
+    OUTPUT_SCRIPT deploy_script
+    NO_TRANSLATIONS
+    DEPLOY_TOOL_OPTIONS
+        --no-opengl-sw
+        --skip-plugin-types qmltooling
+        --exclude-plugins qtvirtualkeyboardplugin,qlottievectorimage,qpdf
+)
+install(CODE "set(QT_DEPLOY_BIN_DIR .)")   # DLL도 bin이 아니라 실행 파일 옆에 둔다
+install(SCRIPT ${deploy_script})

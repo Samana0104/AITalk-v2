@@ -1,0 +1,2 @@
+// 탐색기와 작업 표시줄에 보이는 실행 파일 아이콘
+IDI_ICON1 ICON "../Res/Icons/app.ico"

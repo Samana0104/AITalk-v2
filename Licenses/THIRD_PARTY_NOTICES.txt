@@ -1,0 +1,63 @@
+AITalk - Third-party notices
+============================
+
+AITalk includes or uses the third-party software and artwork listed below.
+
+
+1. CodePet  (https://github.com/nokryong/CodePet)
+   The images in Res/Avatars and Res/Emoticons come from CodePet, and the UI
+   layout is based on it. MIT License, see below.
+
+   Copyright (c) 2026 CodePet contributors
+
+
+2. ai-chatroom  (https://github.com/Moris-kr/ai-chatroom)
+   The chat engine is based on it. MIT License, see below.
+
+   Copyright (c) 2026 Moris-kr
+
+
+3. Qt 6  (https://www.qt.io)
+   Used under the GNU Lesser General Public License version 3 (LGPL-3.0.txt,
+   which supplements GPL-3.0.txt). Qt is linked dynamically and is not
+   modified. You may replace the Qt DLLs with your own compatible build.
+
+   Copyright (C) The Qt Company Ltd. and other contributors
+   Source code:            https://download.qt.io/official_releases/qt/
+   Third-party code in Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+
+4. GCC runtime libraries  (libgcc_s_seh-1.dll, libstdc++-6.dll)
+   GNU General Public License version 3 (GPL-3.0.txt) with the GCC Runtime
+   Library Exception (GCC-RUNTIME-EXCEPTION.txt).
+
+   Copyright (C) Free Software Foundation, Inc.
+
+
+5. winpthreads  (libwinpthread-1.dll)
+   See WINPTHREADS.txt.
+
+   Copyright (c) 2011 mingw-w64 project
+
+
+----------------------------------------------------------------------------
+MIT License (CodePet, ai-chatroom)
+----------------------------------------------------------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

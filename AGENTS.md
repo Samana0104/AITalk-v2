@@ -10,6 +10,7 @@ Src/<주체>/Inc, Src    C++ 헤더와 소스. 주체는 Agent, App, Core, Engin
 Src/Ui/Qml             화면과 C++를 잇는 QML
 Res/                   Avatars, Emoticons, Icons, Locale, Prompts (실행 파일에 포함)
 Design/                Qt Design Studio 프로젝트. 안쪽 AITalk_v2, AITalk_v2Content는 QML 모듈 이름이므로 바꾸지 않는다
+Licenses/              외부 코드와 그림의 라이선스 (배포 폴더에 복사)
 ```
 
 - 새 파일은 `Src/<주체>/`, `Res/`, `Design/AITalk_v2Content/`에 두기만 하면 빌드에 포함된다. `Design/AITalk_v2/`만 그 폴더의 `CMakeLists.txt`와 `qmldir`에 직접 추가한다.
