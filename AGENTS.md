@@ -35,12 +35,17 @@ Licenses/              외부 코드와 그림의 라이선스 (배포 폴더에
 
 ## 빌드
 
-```
-cmake --preset debug
-cmake --build --preset debug
+```powershell
+$env:PATH = "C:/Qt/Tools/mingw1510_64/bin;C:/Qt/Tools/Ninja;C:/Qt/6.12.1/mingw_64/bin;$env:PATH"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
+cmake --build build
 ```
 
-컴파일러는 Qt와 맞는 `D:/Qt/Tools/mingw1510_64`를 쓴다. PATH에 있는 msys64의 g++는 쓰지 않는다.
+VSCode에서는 키트 `Qt-6.12.1-mingw_64-x86_64`를 쓴다. CMake 프리셋은 쓰지 않는다. Qt 설치 위치가 PC마다 다를 수 있으니 `C:/Qt`가 없으면 경로를 바꾼다.
+
+배포는 `-DCMAKE_BUILD_TYPE=Release`로 빌드한 뒤 `cmake --install build`를 실행한다. 결과는 `build/dist`에 생긴다.
+
+컴파일러는 Qt와 맞는 `Tools/mingw1510_64`를 쓴다. PATH에 있는 msys64의 g++는 쓰지 않는다.
 
 ## C++ 스타일
 
