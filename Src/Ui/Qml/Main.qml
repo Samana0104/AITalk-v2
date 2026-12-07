@@ -8,7 +8,7 @@ import AITalk
 import AITalk_v2
 import AITalk_v2Content
 
-// 메인 창. 모양은 design 의 MainScreen 이 그리고, 여기서는 각 부분에 동작(*Logic.qml)을 붙인다.
+// 메인 창. 모양은 Design 의 MainScreen 이 그리고, 여기서는 각 부분에 동작(*Logic.qml)을 붙인다.
 ApplicationWindow {
     id: window
 

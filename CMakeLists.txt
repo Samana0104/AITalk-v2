@@ -11,8 +11,8 @@ qt_standard_project_setup(REQUIRES 6.8)
 set(QT_QML_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml)
 
 # UI made in Qt Design Studio
-add_subdirectory(design/AITalk_v2)
-add_subdirectory(design/AITalk_v2Content)
+add_subdirectory(Design/AITalk_v2)
+add_subdirectory(Design/AITalk_v2Content)
 
 # C++ application
 add_subdirectory(Src)

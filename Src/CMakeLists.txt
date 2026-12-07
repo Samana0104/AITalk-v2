@@ -1,6 +1,6 @@
 # Src/<주체>/Inc, Src/<주체>/Src, Src/<주체>/Qml 을 통째로 수집한다.
 # 새 파일을 추가하면 다음 빌드에 자동으로 포함된다.
-file(GLOB app_sources CONFIGURE_DEPENDS */Inc/*.h */Src/*.cpp)
+file(GLOB app_sources CONFIGURE_DEPENDS main.cpp */Inc/*.h */Src/*.cpp)
 file(GLOB app_qml CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} */Qml/*.qml)
 file(GLOB app_include_dirs CONFIGURE_DEPENDS */Inc)
 
@@ -19,7 +19,7 @@ target_include_directories(AITalk PRIVATE ${app_include_dirs})
 target_compile_definitions(AITalk PRIVATE AITALK_VERSION="${PROJECT_VERSION}")
 target_compile_options(AITalk PRIVATE -Wall -Wextra)
 
-# :/qt/Res/... 로 넣으면 design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
+# :/qt/Res/... 로 넣으면 Design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
 # Qt Design Studio(디스크)와 앱(리소스) 양쪽에서 같은 파일을 가리킨다.
 file(GLOB_RECURSE app_resources CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/Res/*)
 qt_add_resources(AITalk app_res
@@ -29,8 +29,8 @@ qt_add_resources(AITalk app_res
 )
 qt_add_resources(AITalk controls_conf
     PREFIX /
-    BASE ${PROJECT_SOURCE_DIR}/design
-    FILES ${PROJECT_SOURCE_DIR}/design/qtquickcontrols2.conf
+    BASE ${PROJECT_SOURCE_DIR}/Design
+    FILES ${PROJECT_SOURCE_DIR}/Design/qtquickcontrols2.conf
 )
 
 set_target_properties(AITalk PROPERTIES
