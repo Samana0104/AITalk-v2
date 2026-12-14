@@ -1,4 +1,7 @@
+#include <QDebug>
+#include <QDirIterator>
 #include <QFont>
+#include <QFontDatabase>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -14,9 +17,17 @@ int main(int argc, char* argv[])
     QGuiApplication::setWindowIcon(QIcon(AITalk::APP_ICON));
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
+    QDirIterator fonts(AITalk::APP_FONT_DIR, { QStringLiteral("*.otf"), QStringLiteral("*.ttf") }, QDir::Files);
+    while(fonts.hasNext())
+    {
+        const QString path = fonts.next();
+        if(QFontDatabase::addApplicationFont(path) < 0)
+        {
+            qWarning().noquote() << "[main] font load failed:" << path;
+        }
+    }
     QFont font = QGuiApplication::font();
-    font.setFamilies({ QStringLiteral("Segoe UI Variable Text"), QStringLiteral("Segoe UI"),
-                       QStringLiteral("Malgun Gothic"), QStringLiteral("Apple SD Gothic Neo"), QStringLiteral("Noto Sans KR") });
+    font.setFamily(AITalk::APP_FONT);
     QGuiApplication::setFont(font);
 
     AITalk::AApplication app;
