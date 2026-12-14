@@ -1,5 +1,4 @@
-#include <QDirIterator>
-#include <QFontDatabase>
+#include <QFont>
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
@@ -20,13 +19,6 @@ int main(int argc, char* argv[])
     font.setFamilies({ QStringLiteral("Segoe UI Variable Text"), QStringLiteral("Segoe UI"),
                        QStringLiteral("Malgun Gothic"), QStringLiteral("Apple SD Gothic Neo"), QStringLiteral("Noto Sans KR") });
     QGuiApplication::setFont(font);
-
-    // Design/AITalk_v2Content/fonts 에 넣은 글꼴
-    QDirIterator fonts(QStringLiteral(":/qt/qml/AITalk_v2Content/fonts"), { QStringLiteral("*.ttf"), QStringLiteral("*.otf") }, QDir::Files);
-    while(fonts.hasNext())
-    {
-        QFontDatabase::addApplicationFont(fonts.next());
-    }
 
     AITalk::AApplication app;
     if(!app.Initialize())
