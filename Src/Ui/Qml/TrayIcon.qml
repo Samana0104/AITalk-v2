@@ -13,14 +13,14 @@ SystemTrayIcon {
 
     function showStillRunning() {
         if (!isHintShown) {
-            showMessage("AITalk", qsTr("tray.stillRunning"));
+            showMessage(Qt.application.name, qsTr("tray.stillRunning"));
             isHintShown = true;
         }
     }
 
     visible: true
     icon.source: "qrc:/qt/Res/Icons/app.svg"
-    tooltip: "AITalk"
+    tooltip: Qt.application.name
     onActivated: reason => {
         if (reason === SystemTrayIcon.Trigger || reason === SystemTrayIcon.DoubleClick) {
             root.openRequested();

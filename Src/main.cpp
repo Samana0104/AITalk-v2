@@ -9,10 +9,9 @@
 int main(int argc, char* argv[])
 {
     QGuiApplication guiApp(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("AITalk"));
+    QGuiApplication::setApplicationName(QStringLiteral("AITalk222"));
     QGuiApplication::setApplicationVersion(QStringLiteral(AITALK_VERSION));
     QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/Res/Icons/app.svg")));
-    // 창을 닫아도 트레이에 남을 수 있으니 종료는 Main.qml 이 직접 정한다.
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
     QFont font = QGuiApplication::font();

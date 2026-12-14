@@ -78,7 +78,7 @@ ApplicationWindow {
     minimumWidth: 820
     minimumHeight: 520
     flags: Qt.Window | Qt.FramelessWindowHint
-    title: "AITalk"
+    title: Qt.application.name
     color: Theme.page
     font.pointSize: Theme.fontBase
 
