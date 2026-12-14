@@ -1,26 +1,45 @@
 # AITalk
 
+**한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+
 Claude, ChatGPT, Gemini가 함께 있는 데스크톱 AI 단톡방. v1의 Qt Widgets 화면을 Qt Quick으로 다시 만든 버전이다.
 
 PC에 로그인된 각 회사의 CLI(`claude`, `codex`, `agy`)를 도구를 끈 채 실행해서 대화한다. API 키는 필요 없다. 설치되지 않은 CLI의 멤버는 "CLI를 찾지 못함"으로 표시된다.
 
 ## 빌드
 
-Qt 6.12 (Quick, QuickControls2, Svg), CMake, Ninja가 필요하다. 경로는 `CMakePresets.json`에 있다.
+Qt 6.12 (Quick, QuickControls2, Svg), CMake, Ninja가 필요하다.
 
-```
-cmake --preset debug
-cmake --build --preset debug
+VSCode에서는 Qt 확장이 찾아 준 키트 `Qt-6.12.1-mingw_64-x86_64`를 `CMake: Select a Kit`에서 고르고 빌드한다. 터미널(PowerShell)에서는 아래처럼 한다. Qt를 `C:/Qt`가 아닌 곳에 설치했다면 경로를 바꾼다.
+
+```powershell
+$env:PATH = "C:/Qt/Tools/mingw1510_64/bin;C:/Qt/Tools/Ninja;C:/Qt/6.12.1/mingw_64/bin;$env:PATH"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
+cmake --build build
 ```
 
-결과는 `build/debug/AITalk.exe`다. 화면은 Qt Design Studio에서 `design/AITalk_v2.qmlproject`를 열어 고친다.
+결과는 `build/AITalk.exe`다. 화면은 Qt Design Studio에서 `Design/AITalk_v2.qmlproject`를 열어 고친다.
+
+### 배포
+
+위와 같은 터미널에서 실행한다. VSCode에서는 `CMake: Select Variant`에서 `Release`를 고른 뒤 `CMake: Install`을 실행한다.
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
+cmake --build build
+cmake --install build
+```
+
+`build/dist` 폴더를 통째로 압축해서 배포한다. Qt DLL이 함께 들어 있어 Qt가 없는 PC에서도 실행된다.
 
 ## 폴더
 
 ```
-design/            Qt Design Studio 화면 (모양만)
+Design/            Qt Design Studio 화면 (모양만)
+Licenses/          외부 코드와 그림의 라이선스
 Res/               프로필, 이모티콘, 아이콘, 언어별 문자열, 프롬프트
-Src/               main.cpp (시작점)
+Src/
+  main.cpp         시작점
   App/             서비스 조립 (AApplication)
   Ui/              화면에 넘기는 모델과, 화면에 동작을 붙이는 QML
   Engine/          대화 엔진: 순서 정하기, 프롬프트, 진심모드

@@ -11,6 +11,9 @@ foreach(file IN LISTS app_qml)
 endforeach()
 
 qt_add_executable(AITalk ${app_sources})
+if(WIN32)
+    target_sources(AITalk PRIVATE AITalk.rc)
+endif()
 qt_add_qml_module(AITalk
     URI AITalk
     QML_FILES ${app_qml}
@@ -19,7 +22,7 @@ target_include_directories(AITalk PRIVATE ${app_include_dirs})
 target_compile_definitions(AITalk PRIVATE AITALK_VERSION="${PROJECT_VERSION}")
 target_compile_options(AITalk PRIVATE -Wall -Wextra)
 
-# :/qt/Res/... 로 넣으면 design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
+# :/qt/Res/... 로 넣으면 Design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
 # Qt Design Studio(디스크)와 앱(리소스) 양쪽에서 같은 파일을 가리킨다.
 file(GLOB_RECURSE app_resources CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/Res/*)
 qt_add_resources(AITalk app_res
@@ -29,8 +32,8 @@ qt_add_resources(AITalk app_res
 )
 qt_add_resources(AITalk controls_conf
     PREFIX /
-    BASE ${PROJECT_SOURCE_DIR}/design
-    FILES ${PROJECT_SOURCE_DIR}/design/qtquickcontrols2.conf
+    BASE ${PROJECT_SOURCE_DIR}/Design
+    FILES ${PROJECT_SOURCE_DIR}/Design/qtquickcontrols2.conf
 )
 
 set_target_properties(AITalk PROPERTIES
@@ -44,3 +47,20 @@ target_link_libraries(AITalk PRIVATE
     AITalk_v2plugin
     AITalk_v2Contentplugin
 )
+
+# 배포: cmake --install <빌드 폴더>  (결과는 build/dist)
+# 실행 파일 옆에 Qt DLL, 플러그인, QML 모듈을 모아 Qt가 없는 PC에서도 실행되게 한다.
+install(TARGETS AITalk RUNTIME DESTINATION .)
+install(DIRECTORY ${PROJECT_SOURCE_DIR}/Licenses DESTINATION .)
+# 쓰지 않는 플러그인은 뺀다. 특히 가상 키보드와 Lottie는 GPL 전용이라 함께 배포하면 안 된다.
+qt_generate_deploy_qml_app_script(
+    TARGET AITalk
+    OUTPUT_SCRIPT deploy_script
+    NO_TRANSLATIONS
+    DEPLOY_TOOL_OPTIONS
+        --no-opengl-sw
+        --skip-plugin-types qmltooling
+        --exclude-plugins qtvirtualkeyboardplugin,qlottievectorimage,qpdf
+)
+install(CODE "set(QT_DEPLOY_BIN_DIR .)")   # DLL도 bin이 아니라 실행 파일 옆에 둔다
+install(SCRIPT ${deploy_script})

@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
                        QStringLiteral("Malgun Gothic"), QStringLiteral("Apple SD Gothic Neo"), QStringLiteral("Noto Sans KR") });
     QGuiApplication::setFont(font);
 
-    // design/AITalk_v2Content/fonts 에 넣은 글꼴
+    // Design/AITalk_v2Content/fonts 에 넣은 글꼴
     QDirIterator fonts(QStringLiteral(":/qt/qml/AITalk_v2Content/fonts"), { QStringLiteral("*.ttf"), QStringLiteral("*.otf") }, QDir::Files);
     while(fonts.hasNext())
     {

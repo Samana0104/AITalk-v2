@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.21)
 project(AITalk VERSION 0.1 LANGUAGES CXX)
 
+# Install to build/dist by default. Program Files needs administrator rights.
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX ${PROJECT_SOURCE_DIR}/build/dist CACHE PATH "Install folder" FORCE)
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -11,8 +16,8 @@ qt_standard_project_setup(REQUIRES 6.8)
 set(QT_QML_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml)
 
 # UI made in Qt Design Studio
-add_subdirectory(design/AITalk_v2)
-add_subdirectory(design/AITalk_v2Content)
+add_subdirectory(Design/AITalk_v2)
+add_subdirectory(Design/AITalk_v2Content)
 
 # C++ application
 add_subdirectory(Src)
