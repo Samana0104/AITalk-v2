@@ -23,8 +23,7 @@ QList<QStringList> ACsvReader::Parse(const QString& text)
     {
         endField();
         const bool blank = row.size() == 1 && row.first().trimmed().isEmpty();
-        const bool comment = !row.isEmpty() && row.first().startsWith(QLatin1Char('#'));
-        if(!blank && !comment)
+        if(!blank)
         {
             rows << row;
         }
@@ -105,40 +104,7 @@ bool ACsvReader::ReadFile(const QString& path, QList<QStringList>* rows, QString
 
 QString ACsvReader::Unescape(const QString& value)
 {
-    if(!value.contains(QLatin1Char('\\')))
-    {
-        return value;
-    }
-    QString out;
-    out.reserve(value.size());
-    for(qsizetype i = 0; i < value.size(); ++i)
-    {
-        const QChar c = value.at(i);
-        if(c != QLatin1Char('\\') || i + 1 >= value.size())
-        {
-            out += c;
-            continue;
-        }
-        const QChar next = value.at(++i);
-        if(next == QLatin1Char('n'))
-        {
-            out += QLatin1Char('\n');
-        }
-        else if(next == QLatin1Char('t'))
-        {
-            out += QLatin1Char('\t');
-        }
-        else if(next == QLatin1Char('\\'))
-        {
-            out += QLatin1Char('\\');
-        }
-        else
-        {
-            out += c; // 모르는 표기는 그대로
-            out += next;
-        }
-    }
-    return out;
+    return QString(value).replace(QLatin1StringView("\\n"), QLatin1StringView("\n"));
 }
 
 }
