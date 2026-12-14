@@ -48,6 +48,7 @@ Src/
   Core/            Settings, messages, member information
   Manager/         App-wide shared services (string table)
   Util/            Data paths, common helpers
+  System/          App-wide constants (name, version)
 ```
 
 Each folder under `Src/` is split into `Inc` (headers) and `Src` (sources). See [AGENTS.md](AGENTS.md) (in Korean) for the detailed working rules.
