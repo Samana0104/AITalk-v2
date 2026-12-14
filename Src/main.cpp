@@ -5,13 +5,14 @@
 #include <cstdlib>
 
 #include "AApplication.h"
+#include "ADefine.h"
 
 int main(int argc, char* argv[])
 {
     QGuiApplication guiApp(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("AITalk222"));
-    QGuiApplication::setApplicationVersion(QStringLiteral(AITALK_VERSION));
-    QGuiApplication::setWindowIcon(QIcon(QStringLiteral(":/qt/Res/Icons/app.svg")));
+    QGuiApplication::setApplicationName(AITalk::APP_NAME);
+    QGuiApplication::setApplicationVersion(AITalk::APP_VERSION);
+    QGuiApplication::setWindowIcon(QIcon(AITalk::APP_ICON));
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
     QFont font = QGuiApplication::font();

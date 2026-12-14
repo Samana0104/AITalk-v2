@@ -1,4 +1,5 @@
 #include "AAppPaths.h"
+#include "ADefine.h"
 
 #include <QDir>
 #include <QStandardPaths>
@@ -19,7 +20,7 @@ QString AAppPaths::GetDataRoot()
 {
     static const QString root = []
     {
-        const QString env = qEnvironmentVariable("AITALK_HOME");
+        const QString env = qEnvironmentVariable(ENV_AITALK_HOME);
         if(!env.isEmpty())
         {
             return Ensure(QDir::cleanPath(env));
