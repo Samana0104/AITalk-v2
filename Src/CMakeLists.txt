@@ -18,6 +18,18 @@ qt_add_qml_module(AITalk URI AITalk QML_FILES ${app_qml})
 target_include_directories(AITalk PRIVATE ${app_include_dirs})
 target_compile_definitions(AITalk PRIVATE AITALK_VERSION="${PROJECT_VERSION}")
 target_compile_options(AITalk PRIVATE -Wall -Wextra)
+# 표준 헤더는 여기서만 include 한다. 새로 쓰는 표준 헤더는 이 목록에 추가한다.
+target_precompile_headers(AITalk PRIVATE
+    <algorithm>
+    <cmath>
+    <cstdlib>
+    <functional>
+    <map>
+    <memory>
+    <mutex>
+    <optional>
+    <shared_mutex>
+)
 
 # :/qt/Res/... 로 넣으면 Design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
 # Qt Design Studio(디스크)와 앱(리소스) 양쪽에서 같은 파일을 가리킨다.

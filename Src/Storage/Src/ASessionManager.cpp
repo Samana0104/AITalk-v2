@@ -3,7 +3,6 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
-#include <algorithm>
 
 #include "AAppConfig.h"
 #include "AAppPaths.h"

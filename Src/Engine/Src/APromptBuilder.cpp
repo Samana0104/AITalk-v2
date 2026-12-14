@@ -4,7 +4,6 @@
 #include <QFile>
 #include <QRandomGenerator>
 #include <QRegularExpression>
-#include <algorithm>
 
 #include "AAppConfig.h"
 #include "AChatSession.h"

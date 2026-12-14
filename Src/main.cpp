@@ -2,7 +2,6 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
-#include <cstdlib>
 
 #include "AApplication.h"
 #include "ADefine.h"

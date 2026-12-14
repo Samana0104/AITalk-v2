@@ -2,8 +2,6 @@
 
 #include <QDateTime>
 #include <QRandomGenerator>
-#include <algorithm>
-#include <cmath>
 
 #include "AAgentBackend.h"
 #include "AAgentHub.h"

@@ -2,8 +2,6 @@
 
 #include <QMap>
 #include <QObject>
-#include <map>
-#include <memory>
 
 namespace AITalk
 {

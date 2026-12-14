@@ -4,8 +4,6 @@
 #include <QObject>
 #include <QSet>
 #include <QStringList>
-#include <mutex>
-#include <shared_mutex>
 
 #include "ASingleton.h"
 

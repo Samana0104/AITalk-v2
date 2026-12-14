@@ -85,6 +85,7 @@ C++20까지 사용한다. concepts(템플릿 제약), `std::format` 등을 활�
 - 변하지 않는 변수와 파라미터에는 `const`를 붙인다.
 - 상수는 매크로보다 `const`, 가능하면 `constexpr`로 선언한다.
 - 헤더에는 그 헤더에 필요한 것만 include하고, 나머지는 소스 파일에서 include한다(상호 참조 방지).
+- C++ 표준 헤더(`<optional>` 등)는 파일에서 include하지 않는다. `Src/CMakeLists.txt`의 `target_precompile_headers` 목록에 넣는다.
 - 부모 클래스에는 가상 소멸자를 둔다.
 - 상속하지 않을 클래스에는 `final`을 붙인다.
 - 필요 없는 복사 생성자와 복사 대입은 `= delete`로 막는다.
