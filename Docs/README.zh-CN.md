@@ -1,6 +1,6 @@
 # AITalk
 
-[한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文**
+[English](../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文**
 
 一款桌面 AI 群聊应用，Claude、ChatGPT 和 Gemini 同在一个聊天室。本版本用 Qt Quick 重写了 v1 的 Qt Widgets 界面。
 

@@ -1,16 +1,16 @@
 # AITalk
 
-**한국어** | [English](Docs/README.en.md) | [日本語](Docs/README.ja.md) | [简体中文](Docs/README.zh-CN.md)
+**English** | [한국어](Docs/README.ko.md) | [日本語](Docs/README.ja.md) | [简体中文](Docs/README.zh-CN.md)
 
-Claude, ChatGPT, Gemini가 함께 있는 데스크톱 AI 단톡방. v1의 Qt Widgets 화면을 Qt Quick으로 다시 만든 버전이다.
+A desktop group chat with Claude, ChatGPT, and Gemini in the same room. This version rebuilds the Qt Widgets UI of v1 in Qt Quick.
 
-PC에 로그인된 각 회사의 CLI(`claude`, `codex`, `agy`)를 도구를 끈 채 실행해서 대화한다. API 키는 필요 없다. 설치되지 않은 CLI의 멤버는 "CLI를 찾지 못함"으로 표시된다.
+AITalk talks to each member by running the vendor's own CLI (`claude`, `codex`, `agy`) with its tools turned off, using the account you are already logged in to on your PC. No API key is needed. If a member's CLI is not installed, that member is shown as "CLI not found".
 
-## 빌드
+## Build
 
-Qt 6.12 (Quick, QuickControls2, Svg), CMake, Ninja가 필요하다.
+You need Qt 6.12 (Quick, QuickControls2, Svg), CMake, and Ninja.
 
-VSCode에서는 Qt 확장이 찾아 준 키트 `Qt-6.12.1-mingw_64-x86_64`를 `CMake: Select a Kit`에서 고르고 빌드한다. 터미널(PowerShell)에서는 아래처럼 한다. Qt를 `C:/Qt`가 아닌 곳에 설치했다면 경로를 바꾼다.
+In VSCode, run `CMake: Select a Kit`, choose `Qt-6.12.1-mingw_64-x86_64` (detected by the Qt extension), and build. In a terminal (PowerShell), use the commands below. If Qt is not installed in `C:/Qt`, change the paths.
 
 ```powershell
 $env:PATH = "C:/Qt/Tools/mingw1510_64/bin;C:/Qt/Tools/Ninja;C:/Qt/6.12.1/mingw_64/bin;$env:PATH"
@@ -18,11 +18,11 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH=C:/Qt/
 cmake --build build
 ```
 
-결과는 `build/AITalk.exe`다. 화면은 Qt Design Studio에서 `Design/AITalk_v2.qmlproject`를 열어 고친다.
+The result is `build/AITalk.exe`. To edit the UI, open `Design/AITalk_v2.qmlproject` in Qt Design Studio.
 
-### 배포
+### Release
 
-위와 같은 터미널에서 실행한다. VSCode에서는 `CMake: Select Variant`에서 `Release`를 고른 뒤 `CMake: Install`을 실행한다.
+Run these in the same terminal as above. In VSCode, choose `Release` in `CMake: Select Variant`, then run `CMake: Install`.
 
 ```powershell
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
@@ -30,36 +30,36 @@ cmake --build build
 cmake --install build
 ```
 
-`build/dist` 폴더를 통째로 압축해서 배포한다. Qt DLL이 함께 들어 있어 Qt가 없는 PC에서도 실행된다.
+Zip the whole `build/dist` folder to distribute it. It includes the Qt DLLs, so it runs on PCs without Qt.
 
-## 폴더
+## Folders
 
 ```
-Design/            Qt Design Studio 화면 (모양만)
-Licenses/          외부 코드와 그림의 라이선스
-Res/               프로필, 이모티콘, 아이콘, 언어별 문자열, 프롬프트
+Design/            Qt Design Studio screens (appearance only)
+Licenses/          Licenses of third-party code and artwork
+Res/               Avatars, emoticons, icons, strings for each language, prompts
 Src/
-  main.cpp         시작점
-  App/             서비스 조립 (AApplication)
-  Ui/              화면에 넘기는 모델과, 화면에 동작을 붙이는 QML
-  Engine/          대화 엔진: 순서 정하기, 프롬프트, 진심모드
-  Agent/           CLI 탐지와 실행, 멤버별 백엔드
-  Storage/         세션 저장, 검색, 마크다운 내보내기
-  Core/            설정, 메시지, 멤버 정보
-  Util/            데이터 경로, 문자열 표
+  main.cpp         Entry point
+  App/             Service wiring (AApplication)
+  Ui/              Models passed to the UI, and the QML that adds behavior to it
+  Engine/          Chat engine: turn order, prompts, boost mode
+  Agent/           CLI detection and execution, a backend for each member
+  Storage/         Session storage, search, Markdown export
+  Core/            Settings, messages, member information
+  Util/            Data paths, string table
 ```
 
-각 폴더는 `Inc`(헤더)와 `Src`(소스)로 나뉜다. 자세한 작업 규칙은 [AGENTS.md](AGENTS.md)에 있다.
+Each folder under `Src/` is split into `Inc` (headers) and `Src` (sources). See [AGENTS.md](AGENTS.md) (in Korean) for the detailed working rules.
 
-## 데이터
+## Data
 
-`%APPDATA%/AITalk`에 저장하며 v1과 같은 폴더와 형식을 쓴다. 환경 변수 `AITALK_HOME`으로 바꿀 수 있다.
+Data is stored in `%APPDATA%/AITalk`, the same folder and format as v1. Set the `AITALK_HOME` environment variable to use a different folder.
 
-- `config.json`: 설정
-- `sessions/<id>/`: 대화(`messages.jsonl`), 멤버 메모(`notes/`), CLI 기록(`logs/`)
-- `trash/`: 삭제한 세션
+- `config.json`: settings
+- `sessions/<id>/`: messages (`messages.jsonl`), member notes (`notes/`), CLI logs (`logs/`)
+- `trash/`: deleted sessions
 
-## 출처
+## Credits
 
-- 대화 엔진은 [ai-chatroom](https://github.com/Moris-kr/ai-chatroom)(MIT, © 2026 Moris-kr)을 참고했다.
-- 화면 구성은 [CodePet](https://github.com/nokryong/CodePet)(MIT, © 2026 CodePet contributors)을 참고했고, `Res/Avatars`와 `Res/Emoticons`의 그림도 CodePet에서 가져왔다.
+- The chat engine is based on ideas from [ai-chatroom](https://github.com/Moris-kr/ai-chatroom) (MIT, © 2026 Moris-kr).
+- The UI layout is inspired by [CodePet](https://github.com/nokryong/CodePet) (MIT, © 2026 CodePet contributors). The images in `Res/Avatars` and `Res/Emoticons` also come from CodePet.
