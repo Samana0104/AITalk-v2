@@ -1,6 +1,6 @@
 # Src/<주체>/Inc, Src/<주체>/Src, Src/<주체>/Qml 을 통째로 수집한다.
 # 새 파일을 추가하면 다음 빌드에 자동으로 포함된다.
-file(GLOB app_sources CONFIGURE_DEPENDS */Inc/*.h */Src/*.cpp)
+file(GLOB app_sources CONFIGURE_DEPENDS main.cpp */Inc/*.h */Src/*.cpp)
 file(GLOB app_qml CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} */Qml/*.qml)
 file(GLOB app_include_dirs CONFIGURE_DEPENDS */Inc)
 

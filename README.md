@@ -20,8 +20,8 @@ cmake --build --preset debug
 ```
 design/            Qt Design Studio 화면 (모양만)
 Res/               프로필, 이모티콘, 아이콘, 언어별 문자열, 프롬프트
-Src/
-  App/             시작점, 서비스 조립 (AApplication)
+Src/               main.cpp (시작점)
+  App/             서비스 조립 (AApplication)
   Ui/              화면에 넘기는 모델과, 화면에 동작을 붙이는 QML
   Engine/          대화 엔진: 순서 정하기, 프롬프트, 진심모드
   Agent/           CLI 탐지와 실행, 멤버별 백엔드
