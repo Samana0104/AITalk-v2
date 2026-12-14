@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 // 입력창의 동작: 보내기, 인용 답장, @멘션 자동완성
 Item {

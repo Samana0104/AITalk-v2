@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQml.Models
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 // 대화 목록의 동작: 답장, 복사, 반응, 링크 열기, 새 메시지 따라가기
 Item {

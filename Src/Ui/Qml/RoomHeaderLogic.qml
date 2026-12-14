@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 // 방 헤더의 동작: 이름 바꾸기, 켜기, 속도, 진심모드, 참가자 메뉴
 Item {

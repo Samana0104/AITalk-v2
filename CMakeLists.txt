@@ -20,7 +20,6 @@ set(QT_QML_GENERATE_QMLLS_INI ON)
 
 # UI made in Qt Design Studio
 add_subdirectory(Design/AITalk_v2)
-add_subdirectory(Design/AITalk_v2Content)
 
 # C++ application
 add_subdirectory(Src)

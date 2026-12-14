@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 // 오른쪽 패널의 동작: 멤버 상태 표시, 메모 읽고 쓰기
 Item {

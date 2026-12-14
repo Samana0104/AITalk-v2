@@ -31,7 +31,7 @@ target_precompile_headers(AITalk PRIVATE
     <shared_mutex>
 )
 
-# :/qt/Res/... 로 넣으면 Design/AITalk_v2Content/<폴더> 의 "../../../Res/..." 가
+# :/qt/Res/... 로 넣으면 Design/AITalk_v2/<폴더> 의 "../../../Res/..." 가
 # Qt Design Studio(디스크)와 앱(리소스) 양쪽에서 같은 파일을 가리킨다.
 file(GLOB_RECURSE app_resources CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/Res/*)
 qt_add_resources(AITalk app_res
@@ -54,7 +54,6 @@ target_link_libraries(AITalk PRIVATE
     Qt6::QuickControls2
     Qt6::Svg
     AITalk_v2plugin
-    AITalk_v2Contentplugin
 )
 
 # 배포: cmake --install <빌드 폴더>  (결과는 build/dist)

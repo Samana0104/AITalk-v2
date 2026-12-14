@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 AppDialog {
     id: root

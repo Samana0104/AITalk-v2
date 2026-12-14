@@ -5,7 +5,7 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import AITalk
-import AITalk_v2Content
+import AITalk_v2
 
 AppDialog {
     id: root

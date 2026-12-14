@@ -1,16 +1,12 @@
 import QmlProject
 
 Project {
-    mainFile: "AITalk_v2Content/App.qml"
-    mainUiFile: "AITalk_v2Content/MainScreen.ui.qml"
+    mainFile: "AITalk_v2/App.qml"
+    mainUiFile: "AITalk_v2/MainScreen.ui.qml"
 
     /* Include .qml, .js, and image files from current directory and subdirectories */
     QmlFiles {
         directory: "AITalk_v2"
-    }
-
-    QmlFiles {
-        directory: "AITalk_v2Content"
     }
 
     QmlFiles {
@@ -21,12 +17,8 @@ Project {
         directory: "AITalk_v2"
     }
 
-    JavaScriptFiles {
-        directory: "AITalk_v2Content"
-    }
-
     ImageFiles {
-        directory: "AITalk_v2Content"
+        directory: "AITalk_v2"
     }
 
     ImageFiles {
@@ -80,7 +72,7 @@ Project {
     /* Baked lightmaps */
     Files {
         filter: "*.bin;*.exr;*.mesh"
-        directory: "AITalk_v2Content"
+        directory: "AITalk_v2"
     }
 
     Environment {
@@ -115,10 +107,10 @@ Project {
     /* args: Specifies command line arguments for qsb tool to generate shaders.
        files: Specifies target files for qsb tool. If path is included, it must be relative to this file.
               Wildcard '*' can be used in the file name part of the path.
-              e.g. files: [ "AITalk_v2Content/shaders/*.vert", "*.frag" ]  */
+              e.g. files: [ "AITalk_v2/shaders/*.vert", "*.frag" ]  */
     ShaderTool {
         args: "-s --glsl 100es,120,150 --hlsl 50 --msl 12"
-        files: [ "AITalk_v2Content/shaders/*" ]
+        files: [ "AITalk_v2/shaders/*" ]
     }
 
     EffectComposer {

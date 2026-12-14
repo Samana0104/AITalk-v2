@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Controls
 import AITalk
 import AITalk_v2
-import AITalk_v2Content
 
 // 왼쪽 세션 목록의 동작
 Item {
