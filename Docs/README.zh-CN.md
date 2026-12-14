@@ -1,6 +1,6 @@
 # AITalk
 
-[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文**
+[한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文**
 
 一款桌面 AI 群聊应用，Claude、ChatGPT 和 Gemini 同在一个聊天室。本版本用 Qt Quick 重写了 v1 的 Qt Widgets 界面。
 
@@ -49,7 +49,7 @@ Src/
   Util/            数据路径、字符串表
 ```
 
-`Src/` 下的每个目录都分为 `Inc`（头文件）和 `Src`（源文件）。详细的开发规则见 [AGENTS.md](AGENTS.md)（韩语）。
+`Src/` 下的每个目录都分为 `Inc`（头文件）和 `Src`（源文件）。详细的开发规则见 [AGENTS.md](../AGENTS.md)（韩语）。
 
 ## 数据
 

@@ -1,6 +1,6 @@
 # AITalk
 
-[한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+[한국어](../README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
 
 A desktop group chat with Claude, ChatGPT, and Gemini in the same room. This version rebuilds the Qt Widgets UI of v1 in Qt Quick.
 
@@ -49,7 +49,7 @@ Src/
   Util/            Data paths, string table
 ```
 
-Each folder under `Src/` is split into `Inc` (headers) and `Src` (sources). See [AGENTS.md](AGENTS.md) (in Korean) for the detailed working rules.
+Each folder under `Src/` is split into `Inc` (headers) and `Src` (sources). See [AGENTS.md](../AGENTS.md) (in Korean) for the detailed working rules.
 
 ## Data
 

@@ -14,10 +14,7 @@ qt_add_executable(AITalk ${app_sources})
 if(WIN32)
     target_sources(AITalk PRIVATE AITalk.rc)
 endif()
-qt_add_qml_module(AITalk
-    URI AITalk
-    QML_FILES ${app_qml}
-)
+qt_add_qml_module(AITalk URI AITalk QML_FILES ${app_qml})
 target_include_directories(AITalk PRIVATE ${app_include_dirs})
 target_compile_definitions(AITalk PRIVATE AITALK_VERSION="${PROJECT_VERSION}")
 target_compile_options(AITalk PRIVATE -Wall -Wextra)

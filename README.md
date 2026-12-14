@@ -1,6 +1,6 @@
 # AITalk
 
-**한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+**한국어** | [English](Docs/README.en.md) | [日本語](Docs/README.ja.md) | [简体中文](Docs/README.zh-CN.md)
 
 Claude, ChatGPT, Gemini가 함께 있는 데스크톱 AI 단톡방. v1의 Qt Widgets 화면을 Qt Quick으로 다시 만든 버전이다.
 

@@ -1,6 +1,6 @@
 # AITalk
 
-[한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh-CN.md)
+[한국어](../README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh-CN.md)
 
 Claude、ChatGPT、Gemini が一緒に参加するデスクトップ AI グループチャットです。v1 の Qt Widgets 画面を Qt Quick で作り直したバージョンです。
 
@@ -49,7 +49,7 @@ Src/
   Util/            データのパス、文字列テーブル
 ```
 
-`Src/` 以下の各フォルダーは `Inc`（ヘッダー）と `Src`（ソース）に分かれています。詳しい作業ルールは [AGENTS.md](AGENTS.md)（韓国語）にあります。
+`Src/` 以下の各フォルダーは `Inc`（ヘッダー）と `Src`（ソース）に分かれています。詳しい作業ルールは [AGENTS.md](../AGENTS.md)（韓国語）にあります。
 
 ## データ
 
