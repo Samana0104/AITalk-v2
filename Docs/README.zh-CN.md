@@ -46,7 +46,8 @@ Src/
   Agent/           CLI 检测与运行、各成员的后端
   Storage/         会话存储、搜索、Markdown 导出
   Core/            设置、消息、成员信息
-  Util/            数据路径、字符串表
+  Manager/         全应用共享的服务（字符串表）
+  Util/            数据路径、通用工具
 ```
 
 `Src/` 下的每个目录都分为 `Inc`（头文件）和 `Src`（源文件）。详细的开发规则见 [AGENTS.md](../AGENTS.md)（韩语）。

@@ -46,7 +46,8 @@ Src/
   Agent/           CLI detection and execution, a backend for each member
   Storage/         Session storage, search, Markdown export
   Core/            Settings, messages, member information
-  Util/            Data paths, string table
+  Manager/         App-wide shared services (string table)
+  Util/            Data paths, common helpers
 ```
 
 Each folder under `Src/` is split into `Inc` (headers) and `Src` (sources). See [AGENTS.md](AGENTS.md) (in Korean) for the detailed working rules.
