@@ -40,13 +40,6 @@ AITalk includes or uses the third-party software and artwork listed below.
    Copyright (c) 2011 mingw-w64 project
 
 
-6. Pretendard  (https://github.com/orioncactus/pretendard)
-   The default UI font (Design/AITalk_v2/fonts). SIL Open Font License 1.1,
-   see Pretendard-OFL.txt.
-
-   Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard.
-
-
 ----------------------------------------------------------------------------
 MIT License (CodePet, ai-chatroom)
 ----------------------------------------------------------------------------
